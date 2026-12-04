@@ -105,6 +105,18 @@ Meet the renewed turtle Tilly, explore the Turtle-generated garden, plant and fo
 
 These rewards reflect recorded activity and model rules, not independently verified environmental outcomes.
 
+### Your impact tree
+
+The Turtle-drawn tree on Home reacts when you log, edit, or remove purchases. It compares the selected month's estimated CO₂e with your personal goal. It stays small above the goal, grows a fuller canopy within it, and bears three fruits at or below 60%. The potted plant uses the same stages. Both support reduced motion.
+
+<p align="center">
+  <img src="docs/screenshots/impact-tree-small.png" alt="Small tree above the monthly goal" width="31%">
+  <img src="docs/screenshots/impact-tree-normal.png" alt="Normal tree over 60% and up to 100% of the monthly goal" width="31%">
+  <img src="docs/screenshots/impact-tree-fruit.png" alt="Large tree with three fruits at or below 60% of the monthly goal" width="31%">
+</p>
+
+These dark-mode previews were rendered from the app's Turtle SVG code.
+
 ### Month in review
 
 Review a monthly narrative, add reflection notes and export summaries, including Markdown, image and PDF snapshots.
