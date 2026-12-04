@@ -37,3 +37,8 @@ def cached_footprint_svg(
 @st.cache_data(show_spinner=False)
 def cached_garden_svg(level: int, theme: str, animate: bool) -> str:
     return turtle_svg.garden_svg(level, theme, animate)
+
+
+@st.cache_data(show_spinner=False)
+def cached_main_tree_svg(leaves: int, fruit: bool, theme: str, animate: bool) -> str:
+    return turtle_svg.main_tree_svg(leaves, fruit, theme, animate)

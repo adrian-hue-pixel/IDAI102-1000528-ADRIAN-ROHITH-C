@@ -17,7 +17,12 @@ from ui.common import (
     render_tilly,
     whats_next,
 )
-from ui.illustrations import cached_footprint_svg, cached_plant_svg, monthly_plant
+from ui.illustrations import (
+    cached_footprint_svg,
+    cached_main_tree_svg,
+    cached_plant_svg,
+    monthly_plant,
+)
 from ui.studio import home_hero, render_tools
 
 PAGE_NEXT = ("views/dashboard.py", "Dashboard", "Explore monthly trends and insights.")
@@ -408,10 +413,27 @@ def render() -> None:
         st.page_link("views/garden_badges.py", label="Visit your garden →")
         st.page_link("views/ask_tilly.py", label="Ask Tilly →")
 
+    leaves, fruit, plant_caption = monthly_plant(summary["n"], ratio)
+    with st.container(key="home-main-tree", border=True):
+        tree_art, tree_copy = st.columns([1, 1.25], vertical_alignment="center")
+        with tree_art:
+            render_svg(
+                cached_main_tree_svg(leaves, fruit, mode, not reduce_motion),
+                "Large Turtle tree with three fruits." if fruit else "Turtle tree showing monthly growth.",
+                280,
+                static_svg=cached_main_tree_svg(leaves, fruit, mode, False),
+            )
+        with tree_copy:
+            st.markdown("### Your impact tree")
+            st.write(
+                "Your tree changes when you log, edit, or remove purchases "
+                "in the selected month."
+            )
+            st.caption(plant_caption)
+
     with st.container(key="home-progress-row"):
         plant_col, trail_col, idea_col = st.columns([1, 1, 1.25], vertical_alignment="top")
         with plant_col, st.container(key="home-plant", border=True):
-            leaves, fruit, plant_caption = monthly_plant(summary["n"], ratio)
             st.markdown("#### Growing plant")
             fruit_label = " and three fruits" if fruit else ""
             render_svg(

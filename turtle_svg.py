@@ -649,6 +649,36 @@ def _tree(t, bx, by, c, big=False):
             _disc(t, bx + cx, base + cy, 4.2, c["petal"], c["leaf_dark"], 1)
 
 
+def main_tree_svg(
+    leaves: int, fruit: bool, theme: str = "Ivory", animate: bool = True
+) -> str:
+    """Draw the selected month's tree with a canopy that follows plant growth."""
+    c = palette(theme)
+    tree = SvgTurtle(360, 245)
+    _ellipse(tree, 0, 25, 88, 10, c["ground"], None)
+    height = 36 + 7 * leaves
+    radius = 15 + 3 * leaves
+    base = 28
+    top = base + height
+    with tree.group("grow", 0.1, 0.8, origin=(0, base)):
+        _round_rect(tree, -7, base, 14, height, 5, c["trunk"], c["pot_dark"])
+    with tree.group("pop", 0.55, 0.65, origin=(0, top)):
+        for x, y, size in (
+            (-radius * 0.75, top, radius * 0.75),
+            (radius * 0.75, top, radius * 0.75),
+            (0, top + radius * 0.55, radius),
+        ):
+            _disc(tree, x, y, size, c["leaf"], c["leaf_dark"], 2)
+        _disc(tree, -radius * 0.35, top + radius * 0.9, radius * 0.16, c["leaf_light"], None)
+    if fruit:
+        for index, (x, y) in enumerate(((-29, top - 2), (23, top + 5), (-7, top + 19))):
+            with tree.group("pop", 1.15 + 0.15 * index, 0.55, origin=(x, y)):
+                _disc(tree, x, y, 8, "#ffb35c", "#925124", 1.4)
+                _disc(tree, x - 2, y + 2, 2, "#ffe2a7", None)
+    label = "Monthly Turtle tree with three fruits" if fruit else "Monthly Turtle tree"
+    return tree.render(label, animate)
+
+
 def garden_svg(level: int = 3, theme: str = "Ivory", animate: bool = True, t: float | None = None) -> str:
     c = palette(theme)
     level = max(0, min(int(level), 5))
