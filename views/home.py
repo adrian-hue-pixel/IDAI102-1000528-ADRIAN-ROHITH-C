@@ -17,7 +17,7 @@ from ui.common import (
     render_tilly,
     whats_next,
 )
-from ui.illustrations import cached_footprint_svg, cached_plant_svg
+from ui.illustrations import cached_footprint_svg, cached_plant_svg, monthly_plant
 from ui.studio import home_hero, render_tools
 
 PAGE_NEXT = ("views/dashboard.py", "Dashboard", "Explore monthly trends and insights.")
@@ -390,7 +390,6 @@ def render() -> None:
                 f"{monthly_low:.0f} and {monthly_high:.0f} kilograms."
             )
             st.caption("The model range is an assumption, not a statistical confidence interval.")
-    low_count = sum(item["rating"] == "Low" for item in month_index.get(month, []))
     badges = lg.evaluate_badges(state.purchases, month, goal, month_index, goal_history=state.goal_history)
     newest = next((badge for badge in reversed(badges) if badge["earned"]), None)
     with companion, st.container(key="home-companion", border=True):
@@ -412,12 +411,16 @@ def render() -> None:
     with st.container(key="home-progress-row"):
         plant_col, trail_col, idea_col = st.columns([1, 1, 1.25], vertical_alignment="top")
         with plant_col, st.container(key="home-plant", border=True):
-            leaves = min(8, max(1, low_count + 3))
+            leaves, fruit, plant_caption = monthly_plant(summary["n"], ratio)
             st.markdown("#### Growing plant")
-            render_svg(cached_plant_svg(leaves, mode, not reduce_motion),
-                       f"Turtle-drawn plant with {leaves} leaves showing monthly progress.", 180,
-                       static_svg=cached_plant_svg(leaves, mode, False))
-            st.caption(f"{low_count} lower-estimate choices this month.")
+            fruit_label = " and three fruits" if fruit else ""
+            render_svg(
+                cached_plant_svg(leaves, mode, not reduce_motion, fruit=fruit),
+                f"Turtle-drawn plant with {leaves} leaves{fruit_label}.",
+                180,
+                static_svg=cached_plant_svg(leaves, mode, False, fruit=fruit),
+            )
+            st.caption(plant_caption)
         with trail_col, st.container(key="home-trail", border=True):
             prints = max(1, min(8, math.ceil(ratio * 5)))
             st.markdown("#### Footprint trail")

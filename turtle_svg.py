@@ -480,7 +480,7 @@ def _data_label(text: str) -> str:
 # --------------------------------------------------------------------------
 # 1. Growing plant (eco win)
 # --------------------------------------------------------------------------
-def plant_svg(leaves: int = 5, theme: str = "Ivory", animate: bool = True, t: float | None = None) -> str:
+def plant_svg(leaves: int = 5, theme: str = "Ivory", animate: bool = True, t: float | None = None, *, fruit: bool = False) -> str:
     c = palette(theme)
     leaves = max(1, min(int(leaves), 8))
     tt = SvgTurtle(300, 300)
@@ -503,6 +503,19 @@ def plant_svg(leaves: int = 5, theme: str = "Ivory", animate: bool = True, t: fl
             size = 42 - 2.7 * i
             with tt.group("pop", 0.5 + 1.25 * frac + 0.05, 0.5, origin=(x, y)):
                 _leaf(tt, x, y, axis, size, c["leaf"], c["leaf_dark"], c["leaf_dark"])
+        if fruit:
+            for i, (fraction, side) in enumerate(((0.38, -1), (0.56, 1), (0.73, -1))):
+                x, y, _ = _at(stem, fraction)
+                fx, fy = x + side * 28, y - 15
+                with tt.group("pop", 1.9 + 0.16 * i, 0.55, origin=(x, y)):
+                    tt.goto(x, y)
+                    tt.pencolor(c["stem"])
+                    tt.pensize(2.5)
+                    tt.pendown()
+                    tt.goto(fx, fy + 8)
+                    tt.penup()
+                    _disc(tt, fx, fy, 9, "#ffb35c", "#925124", 1.4)
+                    _disc(tt, fx - 2.5, fy + 2.5, 2.3, "#ffe2a7", None)
         x, y, h = stem[-1]
         top_delay = 0.5 + 1.25 + 0.05
         if leaves >= 6:
@@ -519,7 +532,8 @@ def plant_svg(leaves: int = 5, theme: str = "Ivory", animate: bool = True, t: fl
     for k, (sx, sy, r) in enumerate([(-82, 218, 7), (86, 252, 5), (72, 164, 4)]):
         with tt.group("twinkle", 2.2 + 0.5 * k, 2.2, origin=(sx, sy)):
             _star(tt, sx, sy, r, c["star"])
-    return tt.render(_data_label(f"Turtle-drawn plant with {leaves} leaves"), animate, t)
+    fruit_label = " and three fruits" if fruit else ""
+    return tt.render(_data_label(f"Turtle-drawn plant with {leaves} leaves{fruit_label}"), animate, t)
 
 
 # --------------------------------------------------------------------------

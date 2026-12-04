@@ -21,6 +21,7 @@ from ui.illustrations import (
     cached_footprint_svg,
     cached_garden_svg,
     cached_plant_svg,
+    monthly_plant,
 )
 
 NEXT = (
@@ -200,20 +201,16 @@ def render() -> None:
             st.caption(
                 f"{prints} of 8 footprints · a visual reflection of this month’s estimate."
             )
-            low_count = sum(
-                item["rating"] == "Low" and lg.month_of(item["date"]) == month
-                for item in purchases
-            )
-            leaves = min(8, max(1, low_count + 3))
-            plant = cached_plant_svg(leaves, mode, not reduce_motion)
-            static_plant = cached_plant_svg(leaves, mode, False)
+            leaves, fruit, plant_caption = monthly_plant(summary["n"], ratio)
             st.markdown("### Growing plant")
+            fruit_label = " and three fruits" if fruit else ""
             render_svg(
-                plant,
-                "Turtle-drawn plant illustration showing monthly progress.",
+                cached_plant_svg(leaves, mode, not reduce_motion, fruit=fruit),
+                f"Turtle-drawn plant with {leaves} leaves{fruit_label}.",
                 280,
-                static_svg=static_plant,
+                static_svg=cached_plant_svg(leaves, mode, False, fruit=fruit),
             )
+            st.caption(plant_caption)
 
     st.markdown("## Badges")
     glyphs = {
